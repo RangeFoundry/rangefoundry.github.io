@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RangeFoundry: coming soon</title>
+<meta name="description" content="Open-source software and hardware for sport shooters, hunters and reloaders. Coming soon.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://rangefoundry.github.io/">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RangeFoundry">
+<meta property="og:description" content="Open-source software and hardware for sport shooters, hunters and reloaders. Coming soon.">
+<meta property="og:url" content="https://rangefoundry.github.io/">
+<meta property="og:image" content="https://rangefoundry.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="tokens.css">
+<style>
+@font-face { font-family: "Albert Sans"; src: url(fonts/albert-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font: 400 1.125rem/1.6 "Albert Sans", system-ui, sans-serif; }
+main, footer { width: 100%; max-width: 46rem; margin: 0 auto; padding: 1.5rem; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
+.logo { display: block; width: min(20rem, 80vw); height: auto; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 300; line-height: 1.15; text-wrap: balance; }
+.next { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem; border-radius: .75rem; background: var(--surface-alt); }
+.next img { width: 4rem; height: 4rem; flex: none; }
+h2, .next p { margin: 0; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+.next p { color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: .75rem; }
+a { color: inherit; text-underline-offset: .2em; }
+.links a { padding: .65rem 1.25rem; border: 1px solid var(--control-line); border-radius: .5rem; font-weight: 600; text-decoration: none; }
+.links a:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.links a:first-child:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+footer { font-size: 1rem; color: var(--muted); }
+@media (prefers-color-scheme: dark) { .next img { filter: invert(1); } }
+</style>
+</head>
+<body>
+<main>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="rangefoundry-dark.svg">
+    <img class="logo" src="rangefoundry-light.svg" width="417" height="126" alt="RangeFoundry">
+  </picture>
+  <h1>Open-source software and hardware for sport shooters, hunters and reloaders.</h1>
+  <section class="next">
+    <img src="shotbook-icon.svg" width="64" height="64" alt="">
+    <div>
+      <h2>Shotbook is coming soon</h2>
+      <p>The range diary on your device.</p>
+    </div>
+  </section>
+  <nav class="links" aria-label="Links">
+    <a href="https://discord.gg/hUCSjDYNaa">Join the Discord</a>
+    <a href="https://github.com/RangeFoundry">GitHub</a>
+  </nav>
+</main>
+<footer><a href="https://github.com/sponsors/eikelandin">Sponsor</a></footer>
+</body>
+</html>
