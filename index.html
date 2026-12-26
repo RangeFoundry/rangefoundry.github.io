@@ -36,7 +36,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .links a:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .links a:first-child:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-footer { font-size: 1rem; color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: 1rem; color: var(--muted); }
 @media (prefers-color-scheme: dark) { .next img { filter: invert(1); } }
 </style>
 </head>
@@ -61,6 +61,10 @@ footer { font-size: 1rem; color: var(--muted); }
     <a href="https://github.com/RangeFoundry">GitHub</a>
   </nav>
 </main>
-<footer><a href="https://github.com/sponsors/eikelandin">Sponsor</a></footer>
+<footer>
+  <a href="https://github.com/sponsors/eikelandin">Sponsor</a>
+  <a href="shotbook/#/imprint">Imprint</a>
+  <a href="shotbook/#/privacy">Privacy</a>
+</footer>
 </body>
 </html>
