@@ -12,6 +12,9 @@ for name in NAME ADDRESS PHONE EMAIL; do
 done
 # sharing photos stays off
 unset VITE_INTAKE_URL VITE_BOT_CHECK_KEY VITE_SHARING_OFF
+# the app links to the source of this commit; a version that does not know the value ignores it
+VITE_SOURCE_COMMIT=$(git -C "$source" rev-parse HEAD)
+export VITE_SOURCE_COMMIT
 
 mkdir "$out"
 git archive HEAD | tar -x -C "$out"
