@@ -52,7 +52,6 @@ jobs:
           VITE_IMPRINT_ADDRESS: ${{ secrets.IMPRINT_ADDRESS }}
           VITE_IMPRINT_PHONE: ${{ secrets.IMPRINT_PHONE }}
           VITE_IMPRINT_EMAIL: ${{ secrets.IMPRINT_EMAIL }}
-          VITE_IMPRINT_BUSINESS_ID: ${{ secrets.IMPRINT_BUSINESS_ID }}
         run: sh build.sh source _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
 
