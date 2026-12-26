@@ -1,0 +1,71 @@
+name: Pages
+# The landing page as it is, and under /shotbook/ the app, built from the release tag or the full
+# commit of RangeFoundry/RangeFoundry that shotbook.ref names. Settings, Pages, Source has to be "GitHub Actions".
+# The imprint of the app comes from secrets of this repository, because GitHub prints variables in the public log.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# a deployment that runs is never stopped
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: app
+        run: |
+          ref=$(cat shotbook.ref)
+          if [[ "$ref" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then ref=refs/tags/$ref
+          elif ! [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then echo "shotbook.ref is no release tag and no full commit."; exit 1; fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: RangeFoundry/RangeFoundry
+          ref: ${{ steps.app.outputs.ref }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: source/shotbook/.nvmrc
+          package-manager-cache: false
+      - name: Install, and build the packages of the app
+        working-directory: source/shotbook
+        run: |
+          npm install -g "$(node -p "require('./package.json').packageManager")"
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --recursive --filter '@rangefoundry/shotbook^...' run build
+      - name: Build the app and put the site together
+        env:
+          VITE_IMPRINT_NAME: ${{ secrets.IMPRINT_NAME }}
+          VITE_IMPRINT_ADDRESS: ${{ secrets.IMPRINT_ADDRESS }}
+          VITE_IMPRINT_PHONE: ${{ secrets.IMPRINT_PHONE }}
+          VITE_IMPRINT_EMAIL: ${{ secrets.IMPRINT_EMAIL }}
+          VITE_IMPRINT_BUSINESS_ID: ${{ secrets.IMPRINT_BUSINESS_ID }}
+        run: sh build.sh source _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,28 @@
+#!/bin/sh
+# build.sh <checkout of RangeFoundry/RangeFoundry> <new output folder>
+# The committed landing page, and the Shotbook app under shotbook/. The packages of the app are installed and built before.
+set -eu
+source=$1
+out=$2
+
+# the app's own build accepts an imprint without a phone number or business id, and none at all
+for name in NAME ADDRESS PHONE EMAIL BUSINESS_ID; do
+  eval "value=\${VITE_IMPRINT_$name:-}"
+  [ -n "$value" ] || { echo "VITE_IMPRINT_$name is missing." >&2; exit 1; }
+done
+# sharing photos stays off
+unset VITE_INTAKE_URL VITE_BOT_CHECK_KEY VITE_SHARING_OFF
+
+mkdir "$out"
+git archive HEAD | tar -x -C "$out"
+[ -s "$out/index.html" ] || { echo "There is no landing page." >&2; exit 1; }
+rm -rf "$out/.github" "$out/README.md" "$out/build.sh" "$out/shotbook.ref"
+# Shotbook/ forwards to shotbook/: on a disk that ignores case, such as most Macs', one would overwrite the other
+[ ! -e "$out/shotbook" ] || { echo "The output folder needs a disk that tells Shotbook from shotbook." >&2; exit 1; }
+
+(cd "$source/shotbook" && pnpm --filter @rangefoundry/shotbook run build)
+cp -R "$source/shotbook/apps/web/dist" "$out/shotbook"
+rm -r "$out/shotbook/.vite"
+for file in index.html sw.js licenses.txt manifest.webmanifest; do
+  [ -s "$out/shotbook/$file" ] || { echo "The build has no $file." >&2; exit 1; }
+done
