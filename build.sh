@@ -5,8 +5,8 @@ set -eu
 source=$1
 out=$2
 
-# the app's own build accepts an imprint without a phone number or business id, and none at all
-for name in NAME ADDRESS PHONE EMAIL BUSINESS_ID; do
+# the app's own build accepts an imprint without a phone number, and none at all
+for name in NAME ADDRESS PHONE EMAIL; do
   eval "value=\${VITE_IMPRINT_$name:-}"
   [ -n "$value" ] || { echo "VITE_IMPRINT_$name is missing." >&2; exit 1; }
 done
