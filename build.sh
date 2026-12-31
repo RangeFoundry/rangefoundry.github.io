@@ -1,6 +1,6 @@
 #!/bin/sh
 # build.sh <checkout of RangeFoundry/RangeFoundry> <new output folder>
-# The committed landing page, and the Shotbook app under shotbook/. The packages of the app are installed and built before.
+# The committed landing page, the Shotbook app under shotbook/, and the pages for search engines. The packages of the app are installed and built before.
 set -eu
 source=$1
 out=$2
@@ -29,3 +29,12 @@ rm -r "$out/shotbook/.vite"
 for file in index.html sw.js licenses.txt manifest.webmanifest; do
   [ -s "$out/shotbook/$file" ] || { echo "The build has no $file." >&2; exit 1; }
 done
+# an app without the picture of itself: the pages show the one of RangeFoundry when shared
+[ -s "$out/shotbook/screenshots/preview.png" ] || cp "$out/og.png" "$out/shotbook/screenshots/preview.png"
+
+# the pages on guides, target faces and disciplines; an app without them gets no links to them
+if [ -e "$source/shotbook/apps/search-pages" ]; then
+  node "$source/shotbook/apps/search-pages/src/index.ts" "$out"
+else
+  sed -i '/<!-- pages:/,/<!-- \/pages -->/d' "$out/index.html" "$out/de/index.html"
+fi

@@ -16,17 +16,18 @@ p, ul { margin: 0; }
 figure { margin: 0; }
 figcaption, .about { color: var(--muted); font-size: 1rem; }
 figcaption { margin-top: .5rem; }
+.pages { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .links { display: flex; flex-wrap: wrap; gap: .75rem; }
 a { color: inherit; text-underline-offset: .2em; }
 .button { display: inline-block; padding: .65rem 1.25rem; border: 1px solid var(--control-line); border-radius: .5rem; font-weight: 600; text-decoration: none; }
 .open { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 1.25rem; }
 .open:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-header a, footer a { display: inline-block; min-width: 44px; padding: .6rem 0; min-height: 44px; }
+header a, .pages a, footer a { display: inline-block; min-width: 44px; padding: .6rem 0; min-height: 44px; }
 footer { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: 1rem; color: var(--muted); }
 /* the picture beside the words, else between the button and the facts; the last row takes what the picture is taller */
 @media (min-width: 52rem) {
-  main { grid-template-columns: 1fr 20rem; grid-template-rows: repeat(5, auto) 1fr; column-gap: 4rem; padding-block: 3rem; }
+  main { grid-template-columns: 1fr 20rem; grid-template-rows: repeat(6, auto) 1fr; column-gap: 4rem; padding-block: 3rem; }
   main > * { grid-column: 1; align-self: start; }
   figure { grid-column: 2; grid-row: 1 / -1; }
 }
