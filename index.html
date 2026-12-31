@@ -3,64 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RangeFoundry</title>
-<meta name="description" content="Open-source software and hardware for sport shooters, hunters and reloaders.">
+<title>Shotbook, the range diary on your device | RangeFoundry</title>
+<meta name="description" content="Photograph your target, check the marks, and get your rings and group size. Shotbook is free, open source and runs in the browser. Your photos stay on your device.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://rangefoundry.github.io/">
+<link rel="alternate" hreflang="en" href="https://rangefoundry.github.io/">
+<link rel="alternate" hreflang="de" href="https://rangefoundry.github.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://rangefoundry.github.io/">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RangeFoundry">
-<meta property="og:description" content="Open-source software and hardware for sport shooters, hunters and reloaders.">
+<meta property="og:site_name" content="RangeFoundry">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Shotbook, the range diary on your device">
+<meta property="og:description" content="Photograph your target, check the marks, and get your rings and group size. Free, open source and in the browser. Your photos stay on your device.">
 <meta property="og:url" content="https://rangefoundry.github.io/">
 <meta property="og:image" content="https://rangefoundry.github.io/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="RangeFoundry">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="tokens.css">
-<style>
-/* Albert Sans: Copyright 2021 The Albert Sans Project Authors, SIL Open Font License 1.1, see fonts/OFL.txt */
-@font-face { font-family: "Albert Sans"; src: url(fonts/albert-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font: 400 1.125rem/1.6 "Albert Sans", system-ui, sans-serif; }
-main, footer { width: 100%; max-width: 46rem; margin: 0 auto; padding: 1.5rem; }
-main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
-.logo { display: block; width: min(20rem, 80vw); height: auto; }
-h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 300; line-height: 1.15; text-wrap: balance; }
-.next { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem; border-radius: .75rem; background: var(--surface-alt); }
-.next img { width: 4rem; height: 4rem; flex: none; }
-h2, .next p { margin: 0; }
-h2 { font-size: 1.25rem; font-weight: 600; }
-.next p { color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: .75rem; }
-a { color: inherit; text-underline-offset: .2em; }
-.links a { padding: .65rem 1.25rem; border: 1px solid var(--control-line); border-radius: .5rem; font-weight: 600; text-decoration: none; }
-.links a:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.links a:first-child:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-footer { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: 1rem; color: var(--muted); }
-footer a { display: inline-block; min-width: 44px; padding: .6rem 0; min-height: 44px; }
-@media (prefers-color-scheme: dark) { .next img { filter: invert(1); } }
-</style>
+<link rel="stylesheet" href="start.css">
 </head>
 <body>
-<main>
+<header>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="rangefoundry-dark.svg">
     <img class="logo" src="rangefoundry-light.svg" width="417" height="126" alt="RangeFoundry">
   </picture>
-  <h1>Open-source software and hardware for sport shooters, hunters and reloaders.</h1>
-  <section class="next">
-    <img src="shotbook-icon.svg" width="64" height="64" alt="">
-    <div>
-      <h2>Shotbook</h2>
-      <p>The range diary on your device. Take a photo of your target, check the holes, and see group size and score. Free, without an account, and it works offline.</p>
-    </div>
-  </section>
-  <nav class="links" aria-label="Links">
-    <a href="shotbook/">Open Shotbook</a>
-    <a href="https://discord.gg/hUCSjDYNaa">Join the Discord</a>
-    <a href="https://www.youtube.com/@RangeFoundry">YouTube</a>
-    <a href="https://github.com/RangeFoundry">GitHub</a>
+  <a href="de/" lang="de" hreflang="de">Deutsch</a>
+</header>
+<main>
+  <h1><b>Shotbook</b>, the range diary on your device</h1>
+  <p class="what">Photograph your target, check the marks, and get your rings and group size.</p>
+  <a class="button open" href="shotbook/">Open Shotbook</a>
+  <figure>
+    <img class="shot" src="app-en.png" width="780" height="1300" alt="Shotbook on a phone: a target with a mark on each of its ten holes, below it the score 82 and the extreme spread 72.7 mm">
+    <figcaption>The example in the app, with a drawn target.</figcaption>
+  </figure>
+  <ul class="facts">
+    <li>Shotbook marks the holes. Add any it misses.</li>
+    <li>Free, without an account.</li>
+    <li>Runs in the browser, on a phone or a computer.</li>
+    <li>Your photos stay on your device.</li>
+    <li><a href="https://github.com/RangeFoundry/RangeFoundry">Open source</a>.</li>
+  </ul>
+  <p class="about">RangeFoundry makes open-source software for sport shooters, hunters and reloaders.</p>
+  <nav class="links" aria-label="RangeFoundry elsewhere">
+    <a class="button" href="https://discord.gg/hUCSjDYNaa">Join the Discord</a>
+    <a class="button" href="https://www.youtube.com/@RangeFoundry">YouTube</a>
+    <a class="button" href="https://github.com/RangeFoundry">GitHub</a>
   </nav>
 </main>
 <footer>
